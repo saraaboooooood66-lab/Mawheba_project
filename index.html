@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>مراقبة السكر</title>
+  <style>
+    body { font-family: Tahoma; text-align: center; margin-top: 100px; }
+    input, button { font-size: 18px; padding: 8px; }
+    #result { font-size: 22px; margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>جهاز مراقبة السكر الذكي</h2>
+  <p>أدخل قراءة السكر:</p>
+  <input type="number" id="sugar" placeholder="مثال: 120">
+  <button onclick="check()">تحقق</button>
+  <div id="result"></div>
+
+  <script>
+    function check() {
+      let value = document.getElementById("sugar").value;
+      let result = document.getElementById("result");
+      
+      if (value == "") {
+        result.innerHTML = "الرجاء إدخال قراءة";
+        result.style.color = "black";
+      } else if (value < 70) {
+        result.innerHTML = "⚠️ انخفاض خطر في السكر!";
+        result.style.color = "red";
+        alert("انخفاض خطر! راجع الطبيب فوراً.");
+      } else if (value <= 180) {
+        result.innerHTML = "✅ السكر طبيعي";
+        result.style.color = "green";
+      } else {
+        result.innerHTML = "⚠️ ارتفاع خطر في السكر!";
+        result.style.color = "orange";
+        alert("ارتفاع خطر! انتبه.");
+      }
+    }
+  </script>
+</body>
+</html>
